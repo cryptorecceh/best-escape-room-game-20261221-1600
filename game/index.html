@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Last Hour — an escape room in three chambers</title>
+<meta name="description" content="Escape the clockmaker's workshop before the midnight bell: three chambers, nine chained puzzles, three locks, a keypad, dials, bells and an inventory.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕰️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="brand-gear" aria-hidden="true">⚙</span>
+      <div><h1>THE CLOCKMAKER'S LAST HOUR</h1><p id="room-name">Chamber I · The Workshop</p></div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><label>TO MIDNIGHT</label><strong id="clock">15:00</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>LOCKS OPEN</label><strong id="locks">0 / 9</strong></div>
+      <div class="stat"><label>MICE</label><strong id="mice">0 / 6</strong></div>
+    </div>
+    <nav class="hud-btns">
+      <button id="btn-hint" title="Hint (H)">💡 Hint</button>
+      <button id="btn-journal" title="Journal (J)">📓 Journal</button>
+      <button id="btn-sound" title="Sound on/off">🔊</button>
+      <button id="btn-pause" title="Pause (P)">⏸</button>
+      <button id="btn-help" title="How to play">?</button>
+    </nav>
+  </header>
+
+  <main id="stage-wrap">
+    <section id="stage" aria-label="Escape room scene">
+      <div id="scene"></div>
+      <div id="hotspots"></div>
+      <div id="toast" role="status"></div>
+      <div id="objective"><span>OBJECTIVE</span><p id="objective-text"></p></div>
+      <div id="room-nav">
+        <button id="nav-prev" title="Previous chamber (←)">◀</button>
+        <div id="room-dots"></div>
+        <button id="nav-next" title="Next chamber (→)">▶</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="inspect">
+        <h2 id="inspect-title">Locked in</h2>
+        <p id="inspect-text">The workshop door clicks shut behind you. Somewhere above, a bell is counting down to midnight. Click anything that catches your eye — every clue in this room is hidden in plain sight.</p>
+        <div id="inspect-actions"></div>
+      </div>
+      <div id="log-wrap"><h3>WHAT HAPPENED</h3><ul id="log"></ul></div>
+    </aside>
+  </main>
+
+  <footer id="inventory-bar">
+    <div class="inv-label">INVENTORY<span id="inv-hint">click an item, then click where to use it · keys 1–9 select</span></div>
+    <div id="inventory"></div>
+    <button id="btn-combine" title="Combine the selected item with another">Combine…</button>
+  </footer>
+</div>
+
+<div id="modal-back" hidden><div id="modal" role="dialog" aria-modal="true">
+  <button id="modal-x" aria-label="Close">✕</button>
+  <h2 id="modal-title"></h2>
+  <div id="modal-body"></div>
+</div></div>
+
+<div id="screen-back" hidden><div id="screen"></div></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
